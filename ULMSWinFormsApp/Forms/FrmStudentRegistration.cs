@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 using ULMSWinFormsApp.Models;
 
@@ -16,17 +11,37 @@ namespace ULMSWinFormsApp.Forms
             InitializeComponent();
         }
 
-
         private void btnSaveStudent_Click(object sender, EventArgs e)
         {
-            // Intentional weak validation for testing purposes
+            if (string.IsNullOrWhiteSpace(txtStudentId.Text) ||
+                string.IsNullOrWhiteSpace(txtFullName.Text) ||
+                string.IsNullOrWhiteSpace(txtEmail.Text) ||
+                string.IsNullOrWhiteSpace(txtAge.Text) ||
+                string.IsNullOrWhiteSpace(cmbProgramme.Text))
+            {
+                MessageBox.Show("Please complete all student fields.");
+                return;
+            }
+
+            if (!int.TryParse(txtAge.Text, out int age))
+            {
+                MessageBox.Show("Age must be a valid number.");
+                return;
+            }
+
+            if (age < 16 || age > 100)
+            {
+                MessageBox.Show("Age must be between 16 and 100.");
+                return;
+            }
+
             Student student = new Student
             {
-                StudentId = txtStudentId.Text,
-                FullName = txtFullName.Text,
-                Email = txtEmail.Text,
-                Age = int.Parse(txtAge.Text),
-                Programme = cmbProgramme.Text
+                StudentId = txtStudentId.Text.Trim(),
+                FullName = txtFullName.Text.Trim(),
+                Email = txtEmail.Text.Trim(),
+                Age = age,
+                Programme = cmbProgramme.Text.Trim()
             };
 
             txtStudentOutput.Text =
@@ -49,11 +64,9 @@ namespace ULMSWinFormsApp.Forms
             txtStudentId.Focus();
         }
 
-        //Add Back button to return to dashboard
         private void btnBackToDashboard_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
     }
 }

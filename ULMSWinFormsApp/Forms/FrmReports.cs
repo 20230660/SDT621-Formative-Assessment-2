@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
@@ -17,12 +13,20 @@ namespace ULMSWinFormsApp.Forms
 
         private void btnGenerateReport_Click(object sender, EventArgs e)
         {
-            // Intentional weak validation and slow processing for testing purposes
-            string reportType = cmbReportType.Text;
-            string studentId = txtReportStudentId.Text;
+            string reportType = cmbReportType.Text.Trim();
+            string studentId = txtReportStudentId.Text.Trim();
 
-            // Intentional poor performance simulation
-            Thread.Sleep(4000);
+            if (string.IsNullOrWhiteSpace(reportType))
+            {
+                MessageBox.Show("Please select a report type.");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(studentId))
+            {
+                MessageBox.Show("Please enter a student ID.");
+                return;
+            }
 
             StringBuilder report = new StringBuilder();
 
@@ -40,20 +44,21 @@ namespace ULMSWinFormsApp.Forms
             }
             else if (reportType == "Marks Report")
             {
+                double subject1 = 78;
+                double subject2 = 65;
+                double subject3 = 80;
+                double average = (subject1 + subject2 + subject3) / 3;
+
                 report.AppendLine("Subject 1: 78");
                 report.AppendLine("Subject 2: 65");
                 report.AppendLine("Subject 3: 80");
-                report.AppendLine("Average: 169");
+                report.AppendLine("Average: " + average.ToString("F2"));
             }
             else if (reportType == "Enrollment Report")
             {
                 report.AppendLine("Course 1: Programming 1");
                 report.AppendLine("Course 2: Database Systems");
                 report.AppendLine("Semester: Semester 1");
-            }
-            else
-            {
-                report.AppendLine("No report type selected.");
             }
 
             txtReportOutput.Text = report.ToString();
@@ -71,9 +76,5 @@ namespace ULMSWinFormsApp.Forms
         {
             this.Close();
         }
-
-
-
-
     }
 }
